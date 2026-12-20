@@ -1,6 +1,6 @@
 namespace identity_saml;
 import std;
-import .internal.core;
+import .internal.identity_saml_core;
 
 struct SamlResult {
     ok:              bool = false,
@@ -28,7 +28,7 @@ fn read_assertion(
 ) -> SamlResult {
     var p1:  i64 = 0; var p2: i64 = 0; var p3: i64 = 0;
     var nbf: i64 = 0; var noa: i64 = 0; var sig_ok = false;
-    if skew < 0 || !core::parse_assertion(raw, p1, p2, p3, nbf, noa, sig_ok) {
+    if skew < 0 || !identity_saml_core::parse_assertion(raw, p1, p2, p3, nbf, noa, sig_ok) {
         return SamlResult { ok: false, rc: 1, .. };
     }
     if !sig_ok {

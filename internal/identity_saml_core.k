@@ -1,4 +1,4 @@
-namespace core;
+namespace identity_saml_core;
 import std;
 
 fn parse_i64(s: const u8[:]) -> i64 {
