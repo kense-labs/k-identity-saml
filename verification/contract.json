@@ -1,0 +1,8 @@
+{
+  "scope": "SAML 2.0 联合身份断言校验：验证签发者、受众匹配、签名有效位及 NotBefore/NotOnOrAfter 时钟偏移窗口。",
+  "domain": "有效断言、受众失配、签名无效、未生效与已过期时刻组合。",
+  "mutant": [
+    "now_sec < nbf - skew || now_sec >= noa + skew",
+    "now_sec < nbf - skew || now_sec > noa + skew"
+  ]
+}
