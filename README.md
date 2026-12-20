@@ -1,6 +1,6 @@
 # k-identity-saml
 
-K0488 · 联合身份断言 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0488 · 联合身份断言 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SAML 2.0 联合身份断言校验：验证签发者、受众匹配、签名有效位及 NotBefore/NotOnOrAfter 时钟偏移窗口。
 
@@ -11,7 +11,7 @@ SAML 2.0 联合身份断言校验：验证签发者、受众匹配、签名有�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import identity_saml;`：
 
 ```sh
-k add kense-labs/k-identity-saml --version "^0.1.0"
+k add kense-labs/k-identity-saml --version "^0.1.1"
 k lock
 k audit
 ```
