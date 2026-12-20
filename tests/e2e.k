@@ -20,5 +20,16 @@ fn main() {
     // 03: skew edge accepted at nbf-5
     let r2 = identity_saml::read_assertion(a, "idp.kense", "sp.app", 95, 5, sub);
     assert(r2.ok && sub[..] == "alice@k.io");
+    // diagnostic coverage
+    assert(identity_saml::saml_diagnostic(0) == "ok");
+    assert(identity_saml::saml_diagnostic(1) == "malformed_saml_assertion");
+    assert(identity_saml::saml_diagnostic(2) == "invalid_assertion_signature");
+    assert(identity_saml::saml_diagnostic(3) == "issuer_or_audience_mismatch");
+    assert(identity_saml::saml_diagnostic(4) == "assertion_outside_validity_window");
+    assert(identity_saml::saml_diagnostic(99) == "unknown_saml_error");
+    assert(identity_saml::saml_diagnostic(-1) == "unknown_saml_error");
+    // edge coverage
+    let e0 = identity_saml::read_assertion("malformed", "idp.kense", "sp.app", 150, 0, keep);
+    assert(!e0.ok && e0.rc == 1 && identity_saml::saml_diagnostic(e0.rc) == "malformed_saml_assertion");
     print("E2E OK");
 }
