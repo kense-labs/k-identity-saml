@@ -34,9 +34,9 @@ fn read_assertion(
     if !sig_ok {
         return SamlResult { ok: false, rc: 2, .. };
     }
-    let iss = raw[..p1];
-    let aud = raw[p1 + 1..p2];
-    let sub = raw[p2 + 1..p3];
+    let iss = identity_saml_core::_k_sub(raw[..], 0, p1);
+    let aud = identity_saml_core::_k_sub(raw[..], p1 + 1, p2);
+    let sub = identity_saml_core::_k_sub(raw[..], p2 + 1, p3);
     if iss != want_issuer || aud != want_audience {
         return SamlResult { ok: false, rc: 3, .. };
     }
